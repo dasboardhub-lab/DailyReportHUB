@@ -150,64 +150,78 @@
         }
         .pop-in { animation: popIn 0.5s ease-out forwards; }
 
-        /* Manager Summary thermal-receipt preview and PNG export */
+        /* Manager Summary — WhatsApp-ready, multi-page receipt */
         #manager-receipt {
             width: 760px;
-            max-width: 100%;
+            max-width: none;
             margin: 0 auto;
-            padding: 34px 38px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
             color: #172033;
-            background: #fff;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            box-sizing: border-box;
-            position: relative;
-            box-shadow: 0 8px 35px rgba(15, 23, 42, .12);
-            overflow: hidden;
         }
         #manager-receipt * { box-sizing: border-box; }
-        .receipt-top-accent { height: 8px; margin: -34px -38px 24px; background: linear-gradient(90deg, #d72678 0%, #e83e8c 65%, #f59e0b 100%); }
-        .receipt-brand { display:flex; align-items:center; justify-content:center; gap:12px; text-align:left; }
-        .receipt-logo { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:17px; font-weight:900; background:linear-gradient(135deg,#d72678,#f59e0b); box-shadow:0 5px 12px rgba(215,38,120,.18); }
-        .receipt-brand-title { font-size:22px; line-height:1.1; font-weight:900; letter-spacing:-.7px; color:#172033; }
-        .receipt-brand-sub { margin-top:4px; font-size:10px; font-weight:800; letter-spacing:1.7px; color:#64748b; }
-        .receipt-kicker { text-align:center; font-size:10px; font-weight:800; letter-spacing:2px; color:#d72678; margin-top:22px; }
-        .receipt-title { text-align:center; font-size:20px; line-height:1.25; font-weight:900; letter-spacing:.2px; margin-top:5px; color:#172033; }
-        .receipt-period { margin:15px 0 18px; padding:10px 12px; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#475569; font-size:12px; font-weight:800; letter-spacing:.1px; }
-        .receipt-dash { border:0; border-top:2px dashed #cbd5e1; margin:17px 0; }
-        .receipt-insight { border:1px solid #f3c4da; border-left:5px solid #d72678; border-radius:12px; background:#fff7fb; padding:13px 15px; margin:14px 0 18px; }
-        .receipt-insight-title { font-size:10px; letter-spacing:1px; font-weight:900; color:#c11c67; margin-bottom:7px; text-transform:uppercase; }
-        .receipt-insight-text { font-size:12px; line-height:1.65; color:#354155; font-weight:500; }
-        .receipt-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:15px 0 20px; }
-        .receipt-kpi { border:1px solid #e8edf4; border-radius:11px; padding:11px 12px; background:#fff; min-width:0; }
-        .receipt-kpi-label { font-size:9px; color:#8894a7; font-weight:900; letter-spacing:.9px; text-transform:uppercase; }
-        .receipt-kpi-value { font-size:20px; color:#172033; font-weight:900; line-height:1.25; margin-top:5px; overflow-wrap:anywhere; }
-        .receipt-kpi-compare { font-size:9px; color:#64748b; margin-top:6px; line-height:1.45; }
-        .receipt-section { margin-top:17px; }
-        .receipt-section-title { display:flex; align-items:center; gap:8px; padding-bottom:8px; margin-bottom:9px; border-bottom:1px solid #e8edf4; color:#172033; font-size:12px; line-height:1.35; font-weight:900; letter-spacing:.2px; }
-        .receipt-section-title:before { content:''; display:block; width:4px; height:17px; border-radius:4px; background:#d72678; flex:0 0 auto; }
-        .receipt-subtitle { font-size:11px; color:#4b5870; font-weight:900; margin:13px 0 7px; }
-        .receipt-table-wrap { width:100%; overflow:visible; }
-        .receipt-table { width:100%; border-collapse:collapse; table-layout:auto; font-size:10px; color:#334155; }
-        .receipt-table th { background:#f1f5f9; color:#64748b; font-size:9px; text-transform:uppercase; letter-spacing:.5px; font-weight:900; padding:8px 7px; text-align:left; border-bottom:1px solid #dbe3ed; }
-        .receipt-table td { padding:7px; border-bottom:1px dashed #e2e8f0; line-height:1.4; vertical-align:top; overflow-wrap:anywhere; }
-        .receipt-table tr:last-child td { border-bottom:1px solid #dbe3ed; }
+        .receipt-page {
+            width: 760px;
+            min-height: 760px;
+            margin: 0 auto;
+            padding: 42px 44px 34px;
+            color: #172033;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, .10);
+            border: 1px solid #e8edf4;
+            display: flex;
+            flex-direction: column;
+        }
+        .receipt-top-accent { height: 10px; flex: 0 0 auto; margin: -42px -44px 28px; background: linear-gradient(90deg, #d72678 0%, #e83e8c 65%, #f59e0b 100%); }
+        .receipt-brand { display:flex; align-items:center; justify-content:center; gap:14px; text-align:left; }
+        .receipt-logo { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:21px; font-weight:900; background:linear-gradient(135deg,#d72678,#f59e0b); box-shadow:0 4px 10px rgba(215,38,120,.16); }
+        .receipt-brand-title { font-size:26px; line-height:1.1; font-weight:900; letter-spacing:-.7px; color:#172033; }
+        .receipt-brand-sub { margin-top:5px; font-size:12px; font-weight:800; letter-spacing:1.8px; color:#64748b; }
+        .receipt-kicker { text-align:center; font-size:12px; font-weight:800; letter-spacing:2px; color:#d72678; margin-top:25px; }
+        .receipt-title { text-align:center; font-size:25px; line-height:1.25; font-weight:900; letter-spacing:.2px; margin-top:7px; color:#172033; }
+        .receipt-period { margin:17px 0 21px; padding:13px 14px; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:11px; color:#475569; font-size:15px; font-weight:800; letter-spacing:.1px; }
+        .receipt-page-header { display:flex; align-items:center; justify-content:space-between; gap:15px; padding-bottom:15px; margin-bottom:23px; border-bottom:2px solid #e8edf4; color:#172033; }
+        .receipt-page-header-brand { font-size:17px; font-weight:900; letter-spacing:.3px; }
+        .receipt-page-header-sub { font-size:12px; color:#64748b; font-weight:700; text-align:right; }
+        .receipt-dash { border:0; border-top:2px dashed #cbd5e1; margin:18px 0; }
+        .receipt-insight { border:1px solid #f3c4da; border-left:6px solid #d72678; border-radius:13px; background:#fff7fb; padding:17px 18px; margin:15px 0 21px; }
+        .receipt-insight-title { font-size:12px; letter-spacing:1px; font-weight:900; color:#c11c67; margin-bottom:8px; text-transform:uppercase; }
+        .receipt-insight-text { font-size:16px; line-height:1.65; color:#354155; font-weight:500; }
+        .receipt-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0 20px; }
+        .receipt-kpi { border:1px solid #e1e8f0; border-radius:12px; padding:15px 16px; background:#fff; min-width:0; }
+        .receipt-kpi-label { font-size:12px; color:#718096; font-weight:900; letter-spacing:.8px; text-transform:uppercase; }
+        .receipt-kpi-value { font-size:25px; color:#172033; font-weight:900; line-height:1.25; margin-top:7px; overflow-wrap:anywhere; }
+        .receipt-kpi-compare { font-size:12px; color:#64748b; margin-top:7px; line-height:1.5; }
+        .receipt-section { margin-top:19px; break-inside:avoid; page-break-inside:avoid; }
+        .receipt-section-title { display:flex; align-items:center; gap:10px; padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid #e2e8f0; color:#172033; font-size:17px; line-height:1.35; font-weight:900; letter-spacing:.1px; }
+        .receipt-section-title:before { content:''; display:block; width:5px; height:21px; border-radius:4px; background:#d72678; flex:0 0 auto; }
+        .receipt-subtitle { font-size:15px; color:#4b5870; font-weight:900; margin:15px 0 8px; }
+        .receipt-table-wrap { width:100%; overflow:visible; margin:5px 0 13px; }
+        .receipt-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px; color:#334155; }
+        .receipt-table th { background:#eef2f7; color:#52627a; font-size:12px; text-transform:uppercase; letter-spacing:.45px; font-weight:900; padding:11px 9px; text-align:left; border-bottom:1px solid #cfd8e3; }
+        .receipt-table td { padding:10px 9px; border-bottom:1px dashed #d8e1eb; line-height:1.45; vertical-align:middle; overflow-wrap:anywhere; }
+        .receipt-table tr:last-child td { border-bottom:1px solid #cfd8e3; }
         .receipt-table th:not(:first-child), .receipt-table td:not(:first-child) { text-align:right; }
-        .receipt-bullet { display:flex; align-items:flex-start; gap:8px; font-size:11px; line-height:1.6; color:#354155; margin:7px 0; }
+        .receipt-table th:first-child, .receipt-table td:first-child { text-align:left; }
+        .receipt-bullet { display:flex; align-items:flex-start; gap:9px; font-size:15px; line-height:1.6; color:#354155; margin:8px 0; }
         .receipt-bullet:before { content:'•'; color:#d72678; font-weight:900; flex:0 0 auto; }
-        .receipt-paragraph { font-size:11px; color:#354155; line-height:1.65; margin:6px 0; overflow-wrap:anywhere; }
-        .receipt-note { font-size:10px; color:#8a96a8; line-height:1.5; font-style:italic; margin:5px 0; }
-        .receipt-empty { font-size:11px; color:#64748b; font-style:italic; padding:8px 0; }
-        .receipt-footer { margin-top:25px; padding-top:15px; border-top:2px dashed #cbd5e1; text-align:center; }
-        .receipt-footer-main { font-size:10px; font-weight:900; letter-spacing:1.2px; color:#64748b; }
-        .receipt-footer-sub { margin-top:5px; font-size:9px; letter-spacing:1.4px; color:#a0aaba; }
+        .receipt-paragraph { font-size:15px; color:#354155; line-height:1.7; margin:7px 0; overflow-wrap:anywhere; }
+        .receipt-note { font-size:13px; color:#64748b; line-height:1.55; font-style:italic; margin:6px 0; }
+        .receipt-empty { font-size:14px; color:#64748b; font-style:italic; padding:10px 0; }
+        .receipt-footer { margin-top:auto; padding-top:20px; margin-top:30px; border-top:2px dashed #cbd5e1; text-align:center; }
+        .receipt-footer-main { font-size:12px; font-weight:900; letter-spacing:1.2px; color:#52627a; }
+        .receipt-footer-sub { margin-top:6px; font-size:11px; letter-spacing:1.2px; color:#94a3b8; }
         @media (max-width:640px) {
-            #manager-receipt { padding:25px 18px 22px; }
-            .receipt-top-accent { margin:-25px -18px 20px; }
-            .receipt-brand-title { font-size:19px; }
-            .receipt-kpi-value { font-size:18px; }
-            .receipt-table { font-size:9px; }
-            .receipt-table th { font-size:8px; padding:7px 4px; }
-            .receipt-table td { padding:6px 4px; }
+            #manager-receipt { width:760px; max-width:none; }
+            .receipt-page { width:760px; }
+        }
+        @media print {
+            #manager-receipt { gap:0; }
+            .receipt-page { box-shadow:none; border:0; break-after:page; page-break-after:always; }
         }
 
         /* DailyReport Operational Control Center */
@@ -3120,18 +3134,44 @@ INSTRUKSI:
                 return node;
             };
 
-            root.appendChild(create('div', 'receipt-top-accent'));
+            const pages = [];
+            const pageTitles = [
+                'RINGKASAN OPERASIONAL',
+                'ANALISIS TREN & VOLUME',
+                'KENDALA & PERSONEL'
+            ];
+            const ensurePage = (index) => {
+                if (!pages[index]) {
+                    const page = create('article', 'receipt-page');
+                    page.dataset.page = String(index + 1);
+                    if (index > 0) {
+                        const pageHeader = create('div', 'receipt-page-header');
+                        pageHeader.appendChild(create('div', 'receipt-page-header-brand', 'DAILY REPORT'));
+                        pageHeader.appendChild(create('div', 'receipt-page-header-sub',
+                            `${pageTitles[index]} · ${receiptFormatPeriod(currentPeriod.start, currentPeriod.end)}`
+                        ));
+                        page.appendChild(pageHeader);
+                    }
+                    pages[index] = page;
+                    root.appendChild(page);
+                }
+                return pages[index];
+            };
+
+            let activePage = ensurePage(0);
+            let activeSection = activePage;
+
+            activePage.appendChild(create('div', 'receipt-top-accent'));
             const brand = create('div', 'receipt-brand');
             brand.appendChild(create('div', 'receipt-logo', 'DR'));
             const brandText = create('div');
             brandText.appendChild(create('div', 'receipt-brand-title', 'DAILY REPORT'));
             brandText.appendChild(create('div', 'receipt-brand-sub', 'HUB KALSULAMP'));
             brand.appendChild(brandText);
-            root.appendChild(brand);
-            root.appendChild(create('div', 'receipt-kicker', 'OPERATIONAL PERFORMANCE RECEIPT'));
-            root.appendChild(create('div', 'receipt-title', 'MANAGER SUMMARY'));
-
-            root.appendChild(create(
+            activePage.appendChild(brand);
+            activePage.appendChild(create('div', 'receipt-kicker', 'OPERATIONAL PERFORMANCE REPORT'));
+            activePage.appendChild(create('div', 'receipt-title', 'MANAGER SUMMARY'));
+            activePage.appendChild(create(
                 'div',
                 'receipt-period',
                 `Laporan tgl ${receiptFormatPeriod(currentPeriod.start, currentPeriod.end)}`
@@ -3143,7 +3183,7 @@ INSTRUKSI:
                 const sourceTitle = /INSIGHT OTOMATIS/i.test(insightMatch[0]) ? 'INSIGHT OTOMATIS' : 'AI EXECUTIVE INSIGHT';
                 insight.appendChild(create('div', 'receipt-insight-title', sourceTitle));
                 insight.appendChild(create('div', 'receipt-insight-text', insightMatch[1].trim()));
-                root.appendChild(insight);
+                activePage.appendChild(insight);
             }
 
             const kpis = create('div', 'receipt-kpis');
@@ -3171,7 +3211,7 @@ INSTRUKSI:
                 card.appendChild(create('div', 'receipt-kpi-compare', compareText));
                 kpis.appendChild(card);
             });
-            root.appendChild(kpis);
+            activePage.appendChild(kpis);
 
             const lines = String(finalTxt || '').split(/\r?\n/);
             let inFence = false;
@@ -3179,11 +3219,15 @@ INSTRUKSI:
             let skipTable = false;
             let skipTitle = false;
             let skippingInsightText = false;
-            let sectionCount = 0;
+            const pageIndexForTitle = (title) => {
+                if (/^2\./i.test(title) || /^Analisis Tren Per HUB/i.test(title) || /^3\./i.test(title)) return 1;
+                if (/^(4|5|6)\./i.test(title)) return 2;
+                return 0;
+            };
             const flushTable = () => {
                 if (!skipTable && tableLines.length) {
                     const table = receiptMakeTable(tableLines);
-                    if (table) root.appendChild(table);
+                    if (table) activeSection.appendChild(table);
                 }
                 tableLines = [];
                 skipTable = false;
@@ -3220,48 +3264,82 @@ INSTRUKSI:
                         continue;
                     }
                     skippingInsightText = false;
-                    sectionCount++;
+
+                    activePage = ensurePage(pageIndexForTitle(title));
                     const section = create('section', 'receipt-section');
                     section.appendChild(create('div', 'receipt-section-title', title.replace(/:$/, '')));
-                    root.appendChild(section);
-                    window._receiptCurrentSection = section;
+                    activePage.appendChild(section);
+                    activeSection = section;
                     skipTitle = /^1\.\s*Global Performance/i.test(title);
                     continue;
                 }
                 if (skippingInsightText) continue;
 
-                const currentSection = window._receiptCurrentSection || root;
                 if (/^_[\s\S]*_$/.test(line)) {
-                    currentSection.appendChild(create('div', 'receipt-note', line.replace(/^_|_$/g, '')));
+                    activeSection.appendChild(create('div', 'receipt-note', line.replace(/^_|_$/g, '')));
                 } else if (/^[•\-]\s*/.test(line)) {
-                    currentSection.appendChild(create('div', 'receipt-bullet', line.replace(/^[•\-]\s*/, '')));
+                    activeSection.appendChild(create('div', 'receipt-bullet', line.replace(/^[•\-]\s*/, '')));
                 } else if (/^Nihil$/i.test(line)) {
-                    currentSection.appendChild(create('div', 'receipt-empty', 'Tidak ada data'));
+                    activeSection.appendChild(create('div', 'receipt-empty', 'Tidak ada data'));
                 } else {
-                    currentSection.appendChild(create('p', 'receipt-paragraph', line));
+                    activeSection.appendChild(create('p', 'receipt-paragraph', line));
                 }
             }
             if (inFence) flushTable();
-            delete window._receiptCurrentSection;
 
-            const footer = create('div', 'receipt-footer');
-            footer.appendChild(create('div', 'receipt-footer-main', 'GENERATED BY DAILYREPORT SYSTEM'));
-            footer.appendChild(create('div', 'receipt-footer-sub', 'HUB KALSULAMP · END OF REPORT'));
-            root.appendChild(footer);
+            pages.forEach((page, index) => {
+                const footer = create('div', 'receipt-footer');
+                footer.appendChild(create('div', 'receipt-footer-main', 'GENERATED BY DAILYREPORT SYSTEM'));
+                footer.appendChild(create('div', 'receipt-footer-sub', `HUB KALSULAMP · MANAGER SUMMARY · HALAMAN ${index + 1} DARI ${pages.length}`));
+                page.appendChild(footer);
+            });
         };
 
-        async function createManagerReceiptCanvas() {
+        async function createManagerReceiptCanvases() {
             if (!window.html2canvas) throw new Error('Library pembuat gambar belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
             const target = document.getElementById('manager-receipt');
             if (!target) throw new Error('Preview struk tidak ditemukan.');
-            return await window.html2canvas(target, {
-                scale: 2,
-                backgroundColor: '#ffffff',
-                useCORS: true,
-                logging: false,
-                scrollX: 0,
-                scrollY: 0
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+            const pages = Array.from(target.querySelectorAll('.receipt-page'));
+            if (!pages.length) throw new Error('Halaman struk belum tersedia.');
+
+            const canvases = [];
+            for (const page of pages) {
+                const canvas = await window.html2canvas(page, {
+                    scale: 3,
+                    width: 760,
+                    windowWidth: 760,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    logging: false,
+                    scrollX: 0,
+                    scrollY: 0
+                });
+                canvases.push(canvas);
+            }
+            return canvases;
+        }
+
+        function receiptCanvasToBlob(canvas) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Browser gagal membuat file PNG.')), 'image/png');
             });
+        }
+
+        function managerReceiptPageFileName(pageIndex, totalPages) {
+            const base = managerReceiptFileName().replace(/\.png$/i, '');
+            return `${base}_Halaman_${pageIndex + 1}_dari_${totalPages}.png`;
+        }
+
+        async function createManagerReceiptFiles() {
+            const canvases = await createManagerReceiptCanvases();
+            const files = [];
+            for (let i = 0; i < canvases.length; i++) {
+                const blob = await receiptCanvasToBlob(canvases[i]);
+                files.push(new File([blob], managerReceiptPageFileName(i, canvases.length), { type: 'image/png' }));
+            }
+            return files;
         }
 
         function managerReceiptFileName() {
@@ -3295,13 +3373,19 @@ INSTRUKSI:
             const button = document.getElementById('receipt-download-btn');
             const original = button ? button.innerHTML : '';
             try {
-                if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat PNG...'; }
-                const canvas = await createManagerReceiptCanvas();
-                const link = document.createElement('a');
-                link.download = managerReceiptFileName();
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                window.notify('Gambar struk berhasil dibuat.', 'success');
+                if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat gambar...'; }
+                const files = await createManagerReceiptFiles();
+                files.forEach((file, index) => {
+                    const url = URL.createObjectURL(file);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = file.name;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 15000 + index * 1000);
+                });
+                window.notify(`${files.length} gambar laporan berhasil dibuat.`, 'success');
             } catch (error) {
                 console.error('Ekspor struk gagal:', error);
                 window.Swal.fire({ title: 'Gagal Membuat Gambar', text: error.message || 'Silakan coba kembali.', icon: 'error' });
@@ -3314,31 +3398,33 @@ INSTRUKSI:
             const button = document.getElementById('receipt-share-btn');
             const original = button ? button.innerHTML : '';
             try {
-                if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiapkan...'; }
-                const canvas = await createManagerReceiptCanvas();
-                const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Browser gagal membuat file PNG.')), 'image/png'));
-                const file = new File([blob], managerReceiptFileName(), { type: 'image/png' });
+                if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiapkan halaman...'; }
+                const files = await createManagerReceiptFiles();
 
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
                     await navigator.share({
-                        files: [file],
+                        files,
                         title: 'Manager Summary HUB Kalsulamp',
-                        text: 'Laporan operasional HUB Kalsulamp'
+                        text: 'Laporan operasional HUB Kalsulamp — 3 halaman agar lebih mudah dibaca.'
                     });
-                    window.notify('Pilih WhatsApp pada menu berbagi perangkat.', 'success');
+                    window.notify('Pilih WhatsApp untuk mengirim semua halaman laporan.', 'success');
                 } else {
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.download = managerReceiptFileName();
-                    link.click();
-                    URL.revokeObjectURL(url);
-                    window.notify('PNG diunduh. Lampirkan gambar tersebut ke WhatsApp.', 'success');
+                    files.forEach((file, index) => {
+                        const url = URL.createObjectURL(file);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = file.name;
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 15000 + index * 1000);
+                    });
+                    window.notify('Gambar laporan diunduh. Lampirkan semua halaman ke WhatsApp.', 'success');
                 }
             } catch (error) {
                 if (error.name !== 'AbortError') {
                     console.error('Bagikan struk gagal:', error);
-                    window.Swal.fire({ title: 'Gagal Membagikan Struk', text: error.message || 'Silakan unduh PNG lalu kirim manual ke WhatsApp.', icon: 'error' });
+                    window.Swal.fire({ title: 'Gagal Membagikan Struk', text: error.message || 'Silakan unduh gambar lalu kirim ke WhatsApp.', icon: 'error' });
                 }
             } finally {
                 if (button) { button.disabled = false; button.innerHTML = original; }
@@ -4960,7 +5046,7 @@ INSTRUKSI:
             <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-white border-b border-slate-200 shrink-0">
                 <div class="min-w-0">
                     <h3 class="font-extrabold text-slate-800 text-sm sm:text-base">Preview Manager Summary</h3>
-                    <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Format gambar struk · Siap dibagikan ke WhatsApp</p>
+                    <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5">3 halaman gambar resolusi tinggi · Teks lebih besar untuk WhatsApp</p>
                 </div>
                 <button type="button" onclick="window.closeManagerReceipt()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center shrink-0" aria-label="Tutup preview">
                     <i class="fas fa-times"></i>
@@ -4974,10 +5060,10 @@ INSTRUKSI:
                     <i class="fas fa-copy mr-1"></i> Salin Teks
                 </button>
                 <button type="button" id="receipt-download-btn" onclick="window.downloadManagerReceipt()" class="px-3 sm:px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
-                    <i class="fas fa-download mr-1"></i> Unduh PNG
+                    <i class="fas fa-download mr-1"></i> Unduh 3 Gambar
                 </button>
                 <button type="button" id="receipt-share-btn" onclick="window.shareManagerReceipt()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-primary hover:bg-blue-600 text-white text-xs font-bold shadow-lg shadow-blue-500/20 transition">
-                    <i class="fas fa-share-alt mr-1"></i> Bagikan
+                    <i class="fas fa-share-alt mr-1"></i> Bagikan 3 Halaman
                 </button>
             </div>
         </div>

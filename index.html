@@ -219,6 +219,42 @@
             #manager-receipt { width:760px; max-width:none; }
             .receipt-page { width:760px; }
         }
+        /* Single landscape canvas: three report panels side by side */
+        .receipt-landscape-grid {
+            width: max-content;
+            display: grid;
+            grid-template-columns: repeat(3, 760px);
+            gap: 20px;
+            padding: 20px;
+            align-items: stretch;
+            background: #e9eef5;
+            border-radius: 18px;
+        }
+        .receipt-landscape-page {
+            width: 760px;
+            min-height: 0;
+            height: auto;
+            margin: 0;
+            padding: 32px 34px 28px;
+            overflow: visible;
+            box-shadow: 0 4px 16px rgba(15,23,42,.09);
+            border: 1px solid #dfe6ef;
+        }
+        .receipt-landscape-page .receipt-top-accent { margin: -32px -34px 22px; }
+        .receipt-landscape-page .receipt-page-header { margin-bottom: 18px; padding-bottom: 12px; }
+        .receipt-landscape-page .receipt-section { margin-top: 15px; }
+        .receipt-landscape-page .receipt-section-title { font-size: 16px; }
+        .receipt-landscape-page .receipt-table { font-size: 13px; }
+        .receipt-landscape-page .receipt-table th { font-size: 11px; padding: 9px 7px; }
+        .receipt-landscape-page .receipt-table td { padding: 8px 7px; }
+        .receipt-landscape-page .receipt-footer { margin-top: 26px; }
+        .receipt-layout-switch { display:inline-flex; padding:4px; gap:4px; border-radius:12px; background:#eef2f7; }
+        .receipt-layout-switch button { border:0; border-radius:9px; padding:8px 12px; color:#64748b; font-size:11px; font-weight:800; background:transparent; }
+        .receipt-layout-switch button.active { background:#1b2a4a; color:#fff; box-shadow:0 2px 7px rgba(27,42,74,.16); }
+        @media (max-width:640px) {
+            #manager-receipt[data-layout="landscape"] { width:max-content; max-width:none; margin:0; }
+            .receipt-landscape-grid { grid-template-columns:repeat(3, 760px); }
+        }
         @media print {
             #manager-receipt { gap:0; }
             .receipt-page { box-shadow:none; border:0; break-after:page; page-break-after:always; }
@@ -3293,6 +3329,57 @@ INSTRUKSI:
                 footer.appendChild(create('div', 'receipt-footer-sub', `HUB KALSULAMP · MANAGER SUMMARY · HALAMAN ${index + 1} DARI ${pages.length}`));
                 page.appendChild(footer);
             });
+
+            // Build a second presentation without changing the original 3-page content.
+            const landscape = create('div', 'receipt-landscape-grid');
+            landscape.id = 'manager-receipt-landscape';
+            landscape.style.display = 'none';
+            pages.forEach((page, index) => {
+                const panel = page.cloneNode(true);
+                panel.classList.add('receipt-landscape-page');
+                const footerSub = panel.querySelector('.receipt-footer-sub');
+                if (footerSub) footerSub.textContent = footerSub.textContent.replace('HALAMAN', 'PANEL');
+                panel.dataset.landscapePanel = String(index + 1);
+                landscape.appendChild(panel);
+            });
+            root.appendChild(landscape);
+            root.dataset.layout = 'pages';
+            root.style.width = '760px';
+            root.style.margin = '0 auto';
+        };
+
+        window.setManagerReceiptLayout = (mode) => {
+            const root = document.getElementById('manager-receipt');
+            if (!root) return;
+            const isLandscape = mode === 'landscape';
+            root.dataset.layout = isLandscape ? 'landscape' : 'pages';
+            root.style.width = isLandscape ? 'max-content' : '760px';
+            root.style.margin = isLandscape ? '0' : '0 auto';
+            root.querySelectorAll(':scope > .receipt-page').forEach(page => {
+                page.style.display = isLandscape ? 'none' : 'flex';
+            });
+            const landscape = document.getElementById('manager-receipt-landscape');
+            if (landscape) landscape.style.display = isLandscape ? 'grid' : 'none';
+
+            const pagesButton = document.getElementById('receipt-layout-pages-btn');
+            const landscapeButton = document.getElementById('receipt-layout-landscape-btn');
+            if (pagesButton) pagesButton.classList.toggle('active', !isLandscape);
+            if (landscapeButton) landscapeButton.classList.toggle('active', isLandscape);
+
+            ['receipt-download-btn', 'receipt-share-btn'].forEach(id => {
+                const button = document.getElementById(id);
+                if (button) button.classList.toggle('hidden', isLandscape);
+            });
+            ['receipt-landscape-download-btn', 'receipt-landscape-share-btn'].forEach(id => {
+                const button = document.getElementById(id);
+                if (button) button.classList.toggle('hidden', !isLandscape);
+            });
+            const subtitle = document.getElementById('manager-receipt-mode-description');
+            if (subtitle) subtitle.textContent = isLandscape
+                ? '1 gambar landscape · 3 panel berdampingan · resolusi tinggi untuk WhatsApp'
+                : '3 gambar portrait · teks besar · tiap bagian lebih leluasa dibaca';
+            const scroller = document.getElementById('manager-receipt-preview-scroll');
+            if (scroller) { scroller.scrollTop = 0; scroller.scrollLeft = 0; }
         };
 
         async function createManagerReceiptCanvases() {
@@ -3301,7 +3388,7 @@ INSTRUKSI:
             if (!target) throw new Error('Preview struk tidak ditemukan.');
             if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
-            const pages = Array.from(target.querySelectorAll('.receipt-page'));
+            const pages = Array.from(target.querySelectorAll(':scope > .receipt-page'));
             if (!pages.length) throw new Error('Halaman struk belum tersedia.');
 
             const canvases = [];
@@ -3342,6 +3429,46 @@ INSTRUKSI:
             return files;
         }
 
+        async function createManagerReceiptLandscapeFile() {
+            if (!window.html2canvas) throw new Error('Library pembuat gambar belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+            const grid = document.getElementById('manager-receipt-landscape');
+            if (!grid || !grid.children.length) throw new Error('Layout landscape belum tersedia. Buka ulang preview laporan.');
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+            const previousDisplay = grid.style.display;
+            const root = document.getElementById('manager-receipt');
+            const previousRootWidth = root.style.width;
+            const previousRootMargin = root.style.margin;
+            grid.style.display = 'grid';
+            root.style.width = 'max-content';
+            root.style.margin = '0';
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+            try {
+                const width = grid.scrollWidth;
+                const height = grid.scrollHeight;
+                const canvas = await window.html2canvas(grid, {
+                    scale: 1.5,
+                    width,
+                    height,
+                    windowWidth: width,
+                    windowHeight: height,
+                    backgroundColor: '#e9eef5',
+                    useCORS: true,
+                    logging: false,
+                    scrollX: 0,
+                    scrollY: 0
+                });
+                const blob = await receiptCanvasToBlob(canvas);
+                const base = managerReceiptFileName().replace(/\.png$/i, '');
+                return new File([blob], `${base}_Landscape_3_Panel.png`, { type: 'image/png' });
+            } finally {
+                grid.style.display = previousDisplay;
+                root.style.width = previousRootWidth;
+                root.style.margin = previousRootMargin;
+            }
+        }
+
         function managerReceiptFileName() {
             const period = window.lastDashStats?.currentPeriod || {};
             const start = String(period.start || 'periode').replace(/[^0-9-]/g, '');
@@ -3354,6 +3481,7 @@ INSTRUKSI:
             if (!finalTxt) return window.notify('Data laporan belum siap. Muat ulang dashboard.', 'error');
             try {
                 window.renderManagerReceipt(finalTxt);
+                window.setManagerReceiptLayout('pages');
                 const modal = document.getElementById('manager-receipt-modal');
                 modal.classList.remove('hidden');
                 document.body.classList.add('overflow-hidden');
@@ -3425,6 +3553,63 @@ INSTRUKSI:
                 if (error.name !== 'AbortError') {
                     console.error('Bagikan struk gagal:', error);
                     window.Swal.fire({ title: 'Gagal Membagikan Struk', text: error.message || 'Silakan unduh gambar lalu kirim ke WhatsApp.', icon: 'error' });
+                }
+            } finally {
+                if (button) { button.disabled = false; button.innerHTML = original; }
+            }
+        };
+
+        window.downloadManagerReceiptLandscape = async () => {
+            const button = document.getElementById('receipt-landscape-download-btn');
+            const original = button ? button.innerHTML : '';
+            try {
+                if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat landscape...'; }
+                const file = await createManagerReceiptLandscapeFile();
+                const url = URL.createObjectURL(file);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = file.name;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 20000);
+                window.notify('1 gambar landscape berhasil dibuat.', 'success');
+            } catch (error) {
+                console.error('Ekspor landscape gagal:', error);
+                window.Swal.fire({ title: 'Gagal Membuat Landscape', text: error.message || 'Silakan coba kembali.', icon: 'error' });
+            } finally {
+                if (button) { button.disabled = false; button.innerHTML = original; }
+            }
+        };
+
+        window.shareManagerReceiptLandscape = async () => {
+            const button = document.getElementById('receipt-landscape-share-btn');
+            const original = button ? button.innerHTML : '';
+            try {
+                if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiapkan gambar...'; }
+                const file = await createManagerReceiptLandscapeFile();
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Manager Summary HUB Kalsulamp',
+                        text: 'Laporan operasional HUB Kalsulamp — satu gambar landscape dengan tiga panel.'
+                    });
+                    window.notify('Pilih WhatsApp untuk mengirim gambar landscape.', 'success');
+                } else {
+                    const url = URL.createObjectURL(file);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = file.name;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 20000);
+                    window.notify('Gambar landscape diunduh. Lampirkan ke WhatsApp.', 'success');
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.error('Bagikan landscape gagal:', error);
+                    window.Swal.fire({ title: 'Gagal Membagikan Landscape', text: error.message || 'Unduh gambar lalu kirim melalui WhatsApp.', icon: 'error' });
                 }
             } finally {
                 if (button) { button.disabled = false; button.innerHTML = original; }
@@ -5046,7 +5231,11 @@ INSTRUKSI:
             <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-white border-b border-slate-200 shrink-0">
                 <div class="min-w-0">
                     <h3 class="font-extrabold text-slate-800 text-sm sm:text-base">Preview Manager Summary</h3>
-                    <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5">3 halaman gambar resolusi tinggi · Teks lebih besar untuk WhatsApp</p>
+                    <p id="manager-receipt-mode-description" class="text-[10px] sm:text-xs text-slate-400 mt-0.5">3 gambar portrait · teks besar · tiap bagian lebih leluasa dibaca</p>
+                </div>
+                <div class="receipt-layout-switch shrink-0">
+                    <button type="button" id="receipt-layout-pages-btn" class="active" onclick="window.setManagerReceiptLayout('pages')">3 Gambar</button>
+                    <button type="button" id="receipt-layout-landscape-btn" onclick="window.setManagerReceiptLayout('landscape')">1 Landscape</button>
                 </div>
                 <button type="button" onclick="window.closeManagerReceipt()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center shrink-0" aria-label="Tutup preview">
                     <i class="fas fa-times"></i>
@@ -5064,6 +5253,12 @@ INSTRUKSI:
                 </button>
                 <button type="button" id="receipt-share-btn" onclick="window.shareManagerReceipt()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-primary hover:bg-blue-600 text-white text-xs font-bold shadow-lg shadow-blue-500/20 transition">
                     <i class="fas fa-share-alt mr-1"></i> Bagikan 3 Halaman
+                </button>
+                <button type="button" id="receipt-landscape-download-btn" onclick="window.downloadManagerReceiptLandscape()" class="hidden px-3 sm:px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                    <i class="fas fa-download mr-1"></i> Unduh 1 Landscape
+                </button>
+                <button type="button" id="receipt-landscape-share-btn" onclick="window.shareManagerReceiptLandscape()" class="hidden px-4 sm:px-5 py-2.5 rounded-xl bg-primary hover:bg-blue-600 text-white text-xs font-bold shadow-lg shadow-blue-500/20 transition">
+                    <i class="fas fa-share-alt mr-1"></i> Bagikan 1 Landscape
                 </button>
             </div>
         </div>
